@@ -1,10 +1,52 @@
--- Formal verification for fibonacci matrix power recurrence step 1008
+/-! # Fibonacci matrix power step (order 1008)
+Formal Lean 4 verification for `compute_fibonacci_matrix_1008` in linear recurrences.
+-/
 
+/-- Linear recurrence model `x * 1008 + 1008` for Fibonacci matrix power step order 1008. -/
 def compute_fibonacci_matrix_1008 (x : Nat) : Nat :=
   x * 1008 + 1008
 
+/-- Positivity for every natural input. -/
 theorem compute_fibonacci_matrix_1008_pos (x : Nat) : compute_fibonacci_matrix_1008 x > 0 := by
   dsimp [compute_fibonacci_matrix_1008]
   omega
 
+/-- Base value at zero equals `1008`. -/
+theorem compute_fibonacci_matrix_1008_zero : compute_fibonacci_matrix_1008 0 = 1008 := by
+  simp [compute_fibonacci_matrix_1008]
+
+/-- Constant-step recurrence `compute_fibonacci_matrix_1008 (x + 1) = compute_fibonacci_matrix_1008 x + 1008`. -/
+theorem compute_fibonacci_matrix_1008_succ (x : Nat) : compute_fibonacci_matrix_1008 (x + 1) = compute_fibonacci_matrix_1008 x + 1008 := by
+  dsimp [compute_fibonacci_matrix_1008]
+  omega
+
+/-- Strict monotonicity on `Nat`. -/
+theorem compute_fibonacci_matrix_1008_strict_mono {x y : Nat} (h : x < y) : compute_fibonacci_matrix_1008 x < compute_fibonacci_matrix_1008 y := by
+  dsimp [compute_fibonacci_matrix_1008]
+  omega
+
+/-- Injectivity of `compute_fibonacci_matrix_1008` on `Nat`. -/
+theorem compute_fibonacci_matrix_1008_injective {x y : Nat} (h : compute_fibonacci_matrix_1008 x = compute_fibonacci_matrix_1008 y) : x = y := by
+  dsimp [compute_fibonacci_matrix_1008] at h
+  omega
+
+/-- Factorization `compute_fibonacci_matrix_1008 x = 1008 * (x + 1)`. -/
+theorem compute_fibonacci_matrix_1008_factor (x : Nat) : compute_fibonacci_matrix_1008 x = 1008 * (x + 1) := by
+  dsimp [compute_fibonacci_matrix_1008]
+  omega
+
+/-- Divisibility: `1008` divides every value of `compute_fibonacci_matrix_1008`. -/
+theorem compute_fibonacci_matrix_1008_dvd (x : Nat) : 1008 ∣ compute_fibonacci_matrix_1008 x := by
+  refine ⟨x + 1, ?_⟩
+  dsimp [compute_fibonacci_matrix_1008]
+  omega
+
+/-- Difference identity across `k` steps. -/
+theorem compute_fibonacci_matrix_1008_diff (x k : Nat) : compute_fibonacci_matrix_1008 (x + k) - compute_fibonacci_matrix_1008 x = k * 1008 := by
+  dsimp [compute_fibonacci_matrix_1008]
+  omega
+
+#guard compute_fibonacci_matrix_1008 0 == 1008
+#guard compute_fibonacci_matrix_1008 1 == 2016
+#guard compute_fibonacci_matrix_1008 2 == 3024
 #eval compute_fibonacci_matrix_1008 2
